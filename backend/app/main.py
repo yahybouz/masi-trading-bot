@@ -9,6 +9,7 @@ import structlog
 
 from app.core.config import settings
 from app.core.logging import configure_logging
+from app.core.rate_limiter import rate_limit_middleware
 from app.monitoring.metrics import setup_metrics
 
 # Configure logging
@@ -38,6 +39,13 @@ if settings.APP_ENV == "production":
 
 # ── Metrics ────────────────────────────────────────────────
 setup_metrics(app)
+
+# ── Rate Limiting ──────────────────────────────────────────
+app.middleware("http")(rate_limit_middleware)
+
+# ── Auth Router ───────────────────────────────────────────
+from app.auth.router import router as auth_router  # noqa: E402
+app.include_router(auth_router, prefix="/api/v1")
 
 
 # ── Routes ─────────────────────────────────────────────────

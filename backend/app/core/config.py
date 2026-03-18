@@ -26,6 +26,15 @@ class Settings(BaseSettings):
     JWT_ACCESS_TOKEN_EXPIRE_MINUTES: int = Field(default=30)
     JWT_REFRESH_TOKEN_EXPIRE_DAYS: int = Field(default=7)
 
+    # ── Encryption ────────────────────────────────────────
+    # Clé AES-256 encodée en base64url (32 octets).
+    # Générer avec :
+    #   python -c "import secrets,base64; print(base64.urlsafe_b64encode(secrets.token_bytes(32)).decode())"
+    FIELD_ENCRYPTION_KEY: str = Field(
+        default="",
+        description="Clé AES-256 base64url pour le chiffrement des champs sensibles",
+    )
+
     # ── Telegram ──────────────────────────────────────────
     TELEGRAM_BOT_TOKEN: str = Field(default="")
     TELEGRAM_CHAT_ID: str = Field(default="")
