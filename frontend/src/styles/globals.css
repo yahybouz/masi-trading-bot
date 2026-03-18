@@ -1,0 +1,175 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ============================================================
+   MASI Trading Bot - Global Styles
+   ============================================================ */
+
+@layer base {
+  :root {
+    --color-bg: #0a0e1a;
+    --color-bg-secondary: #0f1629;
+    --color-bg-card: #141b2d;
+    --color-bg-elevated: #1a2340;
+    --color-border: #1e2d4a;
+    --color-border-bright: #2a3f6b;
+    --color-buy: #00ff88;
+    --color-sell: #ff4466;
+    --color-neutral: #0088ff;
+    --color-hold: #6b7280;
+    --color-text-primary: #e2e8f0;
+    --color-text-secondary: #94a3b8;
+    --color-text-muted: #475569;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html {
+    font-size: 16px;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: var(--color-bg);
+    color: var(--color-text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    line-height: 1.5;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background: var(--color-bg-secondary);
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: var(--color-border-bright);
+    border-radius: 3px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: #3a5490;
+  }
+
+  /* Monospace numbers by default in trading contexts */
+  .font-mono,
+  [data-trading-number] {
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* Focus styles */
+  :focus-visible {
+    outline: 2px solid var(--color-neutral);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  /* Selection */
+  ::selection {
+    background: rgba(0, 136, 255, 0.2);
+    color: var(--color-text-primary);
+  }
+}
+
+@layer components {
+  /* Glow effects */
+  .glow-buy {
+    box-shadow: 0 0 20px rgba(0, 255, 136, 0.2), 0 0 40px rgba(0, 255, 136, 0.1);
+  }
+
+  .glow-sell {
+    box-shadow: 0 0 20px rgba(255, 68, 102, 0.2), 0 0 40px rgba(255, 68, 102, 0.1);
+  }
+
+  .glow-neutral {
+    box-shadow: 0 0 20px rgba(0, 136, 255, 0.2), 0 0 40px rgba(0, 136, 255, 0.1);
+  }
+
+  /* Glass effect */
+  .glass {
+    background: rgba(20, 27, 45, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(30, 45, 74, 0.5);
+  }
+
+  /* Trading grid */
+  .trading-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+
+  /* Price cell */
+  .price-cell {
+    font-family: 'JetBrains Mono', monospace;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  /* Text color utilities for trading */
+  .text-buy { color: #00ff88; }
+  .text-sell { color: #ff4466; }
+  .text-hold { color: #6b7280; }
+  .text-neutral-brand { color: #0088ff; }
+
+  /* Background utilities */
+  .bg-trading-bg { background-color: #0a0e1a; }
+  .bg-trading-bg-secondary { background-color: #0f1629; }
+  .bg-trading-bg-card { background-color: #141b2d; }
+  .bg-trading-bg-elevated { background-color: #1a2340; }
+
+  /* Border utilities */
+  .border-trading-border { border-color: #1e2d4a; }
+  .border-trading-border-bright { border-color: #2a3f6b; }
+
+  /* Truncate with tooltip on hover */
+  .truncate-tooltip {
+    @apply truncate cursor-help;
+  }
+
+  /* Animate number updates */
+  .number-update {
+    animation: numberFlash 0.3s ease-out;
+  }
+}
+
+/* ============================================================
+   ANIMATIONS
+   ============================================================ */
+
+@keyframes numberFlash {
+  0% { opacity: 0.5; transform: scale(1.05); }
+  100% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes scanline {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(100vh); }
+}
+
+/* CRT scanline effect (optional, apply to trading-screen class) */
+.trading-screen::after {
+  content: '';
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(0, 255, 136, 0.03);
+  animation: scanline 8s linear infinite;
+  pointer-events: none;
+}
